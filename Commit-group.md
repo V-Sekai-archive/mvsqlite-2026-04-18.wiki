@@ -1,4 +1,4 @@
-Commit group is a mechanism to atomically commit or rollback multiple transactions spanning different databases. Databases in different connections "just work" under the different settings, while `ATTACH` requires `pragma journal_mode = off` (don't worry, it's safe as long as you don't execute the `ROLLBACK` statement).
+Commit group is a mechanism to atomically commit or rollback multiple transactions spanning different databases. Databases in different connections "just work" under the default settings, while `ATTACH` requires `pragma journal_mode = off` (don't worry, it's safe as long as you don't execute the `ROLLBACK` statement).
 
 ## Usage
 

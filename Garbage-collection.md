@@ -2,6 +2,7 @@ Purpose of garbage collection includes **removing old versions** and **removing 
 
 The GC is designed to be correct with no assumptions on external dependencies. Things like the system clock are used as *heuristics* to prevent transaction interruptions, but consistency and correctness are never sacrificed.
 
+
 Invariants
 ----------
 
@@ -11,7 +12,7 @@ Invariants
 Process
 ----------
 
-### GC task ###
+### GC task (GT) ###
 
 1. Fetch read version RAW-RV.
 2. Collect inconsistent snapshot of hashes.
@@ -27,7 +28,7 @@ Process
    6. **Delete** the remaining pages from the CAM.
    7. **Delete** COMMIT-TOKEN.
 
-### Commit task ###
+### Commit task (CT) ###
 
 1. Transaction:
    1. Check the existence of each page. If any page is missing, **abort**.
@@ -36,8 +37,15 @@ Process
 2. Transaction:
    1. Check COMMIT-TOKEN. If not matching step 1, **abort**.
    2. **Insert** each hash to the CAM index.
+   3. **Insert** each hash to the page index.
+   4. **Insert** metadata, if any.
 
-3. Transaction:
-   1. Check COMMIT-TOKEN. If not matching step 1, **abort**.
-   2. **Insert** each hash to the page index.
-   3. **Insert** metadata, if any.
+**Note**: In a previous version step 2c and 2d was split into their own transaction (with commit-token check). This is incorrect. Consider this order:
+
+1. CT, step 1.
+2. CT, step 2a-2b.
+3. GT, step 1 and 2.
+4. CT, step 2c-3d.
+5. GT, step 3.
+
+In this case, the newly committed page index entries will be deleted.

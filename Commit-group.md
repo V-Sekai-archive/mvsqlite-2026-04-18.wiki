@@ -1,4 +1,4 @@
-Commit group is a mechanism to atomically commit or rollback multiple transactions spanning different databases. (these databases need to have separate connections; `ATTACH` does not work *yet*)
+Commit group is a mechanism to atomically commit or rollback multiple transactions spanning different databases. Databases in different connections "just work" under the different settings, while `ATTACH` requires `pragma journal_mode = off` (don't worry, it's safe).
 
 ## Usage
 
@@ -14,7 +14,10 @@ At commit time, here's the magic: (these statements **must be executed on the sa
 ```sql
 SELECT mv_commitgroup_begin(); -- on **any transaction**, once
 COMMIT; -- on **all** transactions; this doesn't actually commit, but just appends to the commit group
-SELECT mv_commitgroup_commit(); -- on **any transaction**, once
+
+-- one of the following MUST be executed (paired with `mv_commitgroup_begin`)
+SELECT mv_commitgroup_commit(); -- Commit. on **any transaction**, once
+SELECT mv_commitgroup_drop(); -- Drop the changes (rollback). on **any transaction**, once
 ```
 
 `mv_commitgroup_commit` will return one of the three types of values:

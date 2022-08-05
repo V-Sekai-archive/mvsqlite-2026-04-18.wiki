@@ -14,9 +14,9 @@ Ensure that there is actually an active transaction on each involved database (t
 At commit time, here's the magic: (these statements **must be executed on the same thread**!)
 
 ```sql
-SELECT mv_commitgroup_begin(); -- on **either** transaction
+SELECT mv_commitgroup_begin(); -- on **any transaction**, once
 COMMIT; -- on **all** transactions
-SELECT mv_commitgroup_commit(); -- on **the same transaction** as the first statement.
+SELECT mv_commitgroup_commit(); -- on **any transaction**, once
 ```
 
 `mv_commitgroup_commit` will return one of the three types of values:

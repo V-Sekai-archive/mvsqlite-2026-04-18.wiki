@@ -51,4 +51,7 @@ COMMIT; -- this doesn't actually commit, but just appends to the commit group
 -- depending on whether we got here successfully...
 SELECT mv_commitgroup_commit(); -- or
 SELECT mv_commitgroup_drop();
+
+-- restore journal_mode to memory
+PRAGMA journal_mode = memory;
 ```

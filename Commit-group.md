@@ -5,11 +5,9 @@ Commit group is a mechanism to atomically commit or rollback multiple transactio
 First, start a transaction and run queries on both connections, just as normally you would do.
 
 ```sql
-BEGIN IMMEDIATE TRANSACTION;
+BEGIN TRANSACTION;
 -- SELECT ... / INSERT ... / UPDATE ... / DELETE ...
 ```
-
-Ensure that there is actually an active transaction on each involved database (that is, an unused deferred transaction will not work).
 
 At commit time, here's the magic: (these statements **must be executed on the same thread**!)
 

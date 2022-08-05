@@ -1,4 +1,4 @@
-Commit group is a mechanism to atomically commit or rollback multiple transactions spanning different databases (either `attach`-ed or in different connections).
+Commit group is a mechanism to atomically commit or rollback multiple transactions spanning different databases. (these databases need to have separate connections; `ATTACH` does not work)
 
 ## Usage
 

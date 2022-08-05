@@ -13,7 +13,7 @@ At commit time, here's the magic: (these statements **must be executed on the sa
 
 ```sql
 SELECT mv_commitgroup_begin(); -- on **any transaction**, once
-COMMIT; -- on **all** transactions
+COMMIT; -- on **all** transactions; this doesn't actually commit, but just appends to the commit group
 SELECT mv_commitgroup_commit(); -- on **any transaction**, once
 ```
 

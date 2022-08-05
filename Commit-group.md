@@ -22,5 +22,5 @@ SELECT mv_commitgroup_commit(); -- on **the same transaction** as the first stat
 `mv_commitgroup_commit` will return one of the three types of values:
 
 - `NULL`: When there is nothing to commit.
-- `conflict` (as a string): When a conflict occurred and no changes are not committed.
+- `conflict` (as a string): When a conflict occurred and no changes are committed.
 - A 20-character hex string: The commit version, when commit succeeded.

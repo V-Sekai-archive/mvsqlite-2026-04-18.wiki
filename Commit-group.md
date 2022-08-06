@@ -17,7 +17,7 @@ COMMIT; -- on **all** transactions; this doesn't actually commit, but just appen
 
 -- one of the following MUST be executed (paired with `mv_commitgroup_begin`)
 SELECT mv_commitgroup_commit(); -- Commit. on **any transaction**, once
-SELECT mv_commitgroup_drop(); -- Drop the changes (rollback). on **any transaction**, once
+SELECT mv_commitgroup_rollback(); -- Rollback. on **any transaction**, once
 ```
 
 `mv_commitgroup_commit` will return one of the three types of values:
@@ -50,7 +50,7 @@ COMMIT; -- this doesn't actually commit, but just appends to the commit group
 
 -- depending on whether we got here successfully...
 SELECT mv_commitgroup_commit(); -- or
-SELECT mv_commitgroup_drop();
+SELECT mv_commitgroup_rollback();
 
 -- restore journal_mode to memory
 PRAGMA journal_mode = memory;

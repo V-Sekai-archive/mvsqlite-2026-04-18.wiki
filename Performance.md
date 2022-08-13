@@ -1,14 +1,16 @@
-This page documents a few performance characteristics of mvsqlite that might be surprising for SQLite users.
+## A quick look
 
-## Latency is not throughput
+The time it takes to run SQLite's own `speedtest1` benchmark on mvsqlite is about 2x compared to native.
 
-Like all distributed databases, mvsqlite has a **much higher latency** than a local database like the original SQLite. If you run single-threaded benchmarks on mvsqlite you will almost always find mvsqlite to be **30x slower** than SQLite itself. But you will also see that CPU and I/O are far from saturation - actually, I'm seeing only about 15% CPU usage when running SQLite's `speedtest1` benchmark!
+## Details
 
-To test for mvsqlite's real throughput, you need to run the test concurrently with many threads like what people do when benchmarking MySQL or PostgreSQL. Unfortunately, there isn't many benchmarks that test SQLite concurrently - maybe time to port TPC-C?
+There are a few performance characteristics of mvsqlite that might be surprising for SQLite users.
 
-As an unscientific test, I have tried running four instances of `speedtest1` on the same `mvstore` (backed by a single-machine FDB), and there isn't any single-thread speed reduction compared to running only one instance.
+### Latency and throughput
 
-## Transaction creation and commits are slow
+Like all distributed databases, mvsqlite has a higher latency than a local database like the original SQLite - but it doesn't mean the throughput is lower too. Actually, mvsqlite can linearly scale reads out-of-the-box, and can also linearly scale writes if you partition your data. (partitioning does not break transactions! check out [commit groups](https://github.com/losfair/mvsqlite/wiki/Commit-group))
+
+### Transaction creation and commits are slow
 
 When a transaction is created, the current *read version* is fetched from `mvstore`. This is one RTT.
 

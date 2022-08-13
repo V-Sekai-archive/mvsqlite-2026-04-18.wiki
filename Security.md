@@ -1,7 +1,7 @@
 `mvstore` exposes two API servers on different ports:
 
 - **Data plane**. There is no authentication by default, and anyone can access any database provided that they know the namespace key. But the user can opt-in to the *hashproof* security mechanism described in the next section.
-- **Admin API**. This does not have any built-in security, and all clients are assumed to be trusted.
+- **Admin API**. This does not have any built-in security, and all clients are assumed to be trusted. Please ensure you have a secure API gateway in front of the Admin API.
 
 ## Hashproof
 

@@ -1,3 +1,11 @@
+## Warning
+
+**DO NOT USE THIS** in production. Now that page-level conflict check (PLCC) is introduced, the interaction between commit groups and PLCC is not reviewed and tested, and may cause bugs.
+
+If you want to try commit groups, set the environment variable `MVSQLITE_EXPERIMENTAL_COMMIT_GROUP` to `1`.
+
+## Introduction
+
 Commit group is a mechanism to atomically commit or rollback multiple transactions spanning different databases. Databases in different connections and `ATTACH`-ed databases in the same connection both "just work".
 
 ## Usage

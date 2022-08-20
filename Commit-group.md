@@ -1,8 +1,6 @@
 ## Warning
 
-**DO NOT USE THIS** in production. Now that page-level conflict check (PLCC) is introduced, the interaction between commit groups and PLCC is not reviewed and tested, and may cause bugs.
-
-If you want to try commit groups, set the environment variable `MVSQLITE_EXPERIMENTAL_COMMIT_GROUP` to `1`.
+**This feature has been removed in the latest version. Might be added back in a future version if a nicer API is designed.**
 
 ## Introduction
 

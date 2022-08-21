@@ -8,7 +8,7 @@ There are a few performance characteristics of mvsqlite that might be surprising
 
 ### Latency and throughput
 
-Like all distributed databases, mvsqlite has a higher latency than a local database like the original SQLite - but it doesn't mean the throughput is lower too. Actually, mvsqlite can linearly scale reads out-of-the-box, and can also linearly scale writes if you partition your data. (partitioning does not break transactions! check out [commit groups](https://github.com/losfair/mvsqlite/wiki/Commit-group))
+Like all distributed databases, mvsqlite has a higher latency than a local database like the original SQLite - but it doesn't mean the throughput is lower too. Try to optimize your application according to SQLite's [Begin Concurrent](https://www.sqlite.org/cgi/src/doc/begin-concurrent/doc/begin_concurrent.md) performance advises to minimize conflicts and improve write throughput.
 
 ### Transaction creation and commits are slow
 

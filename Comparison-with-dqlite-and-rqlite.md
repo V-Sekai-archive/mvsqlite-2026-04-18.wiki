@@ -4,7 +4,7 @@
   - A *replicated* database replicates a full copy of your data to each machine in the cluster.
   - A *distributed* database shards and replicates your data, ensuring the existence of at least N copies without storing one full copy on each machine.
 - **(+)**: mvsqlite is a drop-in replacement. To run existing applications with mvsqlite, setting `LD_PRELOAD` is enough.
-- **(+)**: mvsqlite runs on a production-grade distributed key-value store, FoundationDB, instead of implementing its own consensus subsystem.
+- **(+)**: mvsqlite is more scalable than the alternatives. dqlite/rqlite use a single consensus group and scales to a few machines, while mvsqlite is based on FoundationDB which [is linearly scalable to hundreds of cores](https://apple.github.io/foundationdb/performance.html).
 - **(+)**: mvsqlite has advanced multi-version features like point-in-time snapshot reads.
 - **(+)**: Writes to mvsqlite [can be horizontally scaled](https://github.com/losfair/mvsqlite/wiki/Concurrency-and-conflict-check).
 - **(-)**: Reads in mvsqlite are sensitive to network latency. The client is stateless, and data needs to be fetched from FDB on demand.

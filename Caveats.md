@@ -1,10 +1,10 @@
-This page documents various behaviors of mvsqlite that are a little different from SQLite. These differences **do not cause correctness issues**, but may confuse some applications a bit.
+This page documents various behaviors of mvSQLite that are a little different from SQLite. These differences **do not cause correctness issues**, but may confuse some applications a bit.
 
-### The "database is locked" error
+### Transactions are optimistic
 
-To keep compatibility with applications targeting upstream SQLite, mvsqlite enables pessimistic locking by default - when a transaction takes a RESERVED or higher lock on a database, it acquires a one-minute lock lease from mvstore to prevent another transaction from writing to the database. At this point, we have the chance to fail gracefully and return a "database is locked" error if multiple clients want to acquire lock on the same DB. This is a best-effort mechanism to prevent conflict on commit (which causes the process to abort).
+mvSQLite does not take locks on databases. Instead, it performs optimistic conflict checking at commit time. If a conflict is found, the "database is locked" error is returned from the `COMMIT` statement. In that case the only reasonable thing to do is `ROLLBACK`.
 
-Apps should always set `busy_timeout = 0` (which is the default) when running with mvsqlite, because on a "database is locked" error it is not possible to retry later and succeed with the same transaction.
+Some applications may retry failed `COMMIT` without checking the error type. This will never succeed when running with mvSQLite.
 
 ### No ABA-style idempotency
 
@@ -18,7 +18,7 @@ The first client will get a commit conflict and abort. This is the expected beha
 
 ### Transaction size and time limit
 
-Currently the max transaction size in mvsqlite is ~390MB and the time limit is 1 hour.
+Currently the max transaction size in mvsqlite is 50000 pages (~390MiB with 8KiB page size) and the time limit is 1 hour.
 
 ### Read latency
 

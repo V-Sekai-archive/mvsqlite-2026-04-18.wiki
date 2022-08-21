@@ -1,9 +1,3 @@
-## A quick look
-
-The time it takes to run SQLite's own `speedtest1` benchmark on mvsqlite is about 2x compared to native.
-
-## Details
-
 There are a few performance characteristics of mvsqlite that might be surprising for SQLite users.
 
 ### Latency and throughput

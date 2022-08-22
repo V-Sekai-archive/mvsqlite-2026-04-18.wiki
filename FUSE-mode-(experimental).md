@@ -1,0 +1,1 @@
+FUSE support was added in v0.1.14. This is an integration method inspired by [LiteFS](https://github.com/superfly/litefs): the user mounts a virtual filesystem instead of injecting code into the application.

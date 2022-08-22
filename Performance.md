@@ -18,5 +18,5 @@ It is recommended to wrap as many operations as possible in a single transaction
 
 Recommended resources:
 
-- [Caching](https://github.com/losfair/mvsqlite/wiki/Caching)
+- mvSQLite [Caching](https://github.com/losfair/mvsqlite/wiki/Caching) mechanisms and parameters
 - SQLite [Begin Concurrent](https://www.sqlite.org/cgi/src/doc/begin-concurrent/doc/begin_concurrent.md)

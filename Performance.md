@@ -1,3 +1,5 @@
+## Overview
+
 There are a few performance characteristics of mvsqlite that might be surprising for SQLite users.
 
 ### Latency and throughput
@@ -11,3 +13,10 @@ When a transaction is created, the current *read version* is fetched from `mvsto
 When a transaction is committed, the changed pages are submitted to `mvstore`. This is another RTT.
 
 It is recommended to wrap as many operations as possible in a single transaction, as long as it stays within the size limit (300MB is a safe number).
+
+## Optimizations
+
+Recommended resources:
+
+- [Caching](https://github.com/losfair/mvsqlite/wiki/Caching)
+- SQLite [Begin Concurrent](https://www.sqlite.org/cgi/src/doc/begin-concurrent/doc/begin_concurrent.md)

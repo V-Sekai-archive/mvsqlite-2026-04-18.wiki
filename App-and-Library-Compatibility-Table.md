@@ -1,4 +1,10 @@
-Generally, apps and libraries will "just work" with the FUSE mode, and if they dynamically link against `libsqlite3.so`, will also work with the Preload mode.
+Generally, apps and libraries will "just work" with the FUSE mode, and if they dynamically link against `libsqlite3.so`, will also work with the Preload mode, unless it does one of the following things:
+
+- Enable WAL mode
+- Change the database page size
+- Bypass SQLite and access the database file directly
+
+This page documents the compatibility status of mvSQLite with various commonly-used SQLite libraries and apps.
 
 ## Libraries
 

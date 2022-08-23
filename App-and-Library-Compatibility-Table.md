@@ -1,0 +1,18 @@
+Generally, apps and libraries will "just work" with the FUSE mode, and if they dynamically link against `libsqlite3.so`, will also work with the Preload mode.
+
+## Libraries
+
+| Platform | Library | mvSQLite (Preload) | mvSQLite (FUSE) |
+| --- | --- | --- | --- |
+| Node.js | [Prisma](https://www.prisma.io/) | ❌ (*1) | ✅ |
+| Node.js | [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) | ❌ (*1) | ✅ |
+| Node.js | [node-sqlite3](https://github.com/TryGhost/node-sqlite3) | ❌ (*1) | ✅ |
+| Rust | [rusqlite](https://github.com/rusqlite/rusqlite) | ✅ (*2) | ✅ |
+| Go | [go-sqlite3](https://github.com/mattn/go-sqlite3) | ✅ (*3) | ✅ |
+| LuaJIT | [luajit-sqlite](https://github.com/Playermet/luajit-sqlite) | ❌ (*1) | ✅ |
+
+*1: Need patch to support dynamically linking libsqlite3
+
+*2: Must not enable the `bundled` feature
+
+*3: Need to set the `libsqlite3` build tag

@@ -21,10 +21,10 @@ To use the FUSE mode, grab the `mvsqlite-fuse` binary from [Releases](https://gi
 mkdir ./my_databases
 RUST_LOG=info ./mvsqlite-fuse --data-plane http://localhost:7000 \
   --mountpoint ./my_databases \
-  --namespaces "mydb=mydb:53147f3ce49ed4f60dfa5b9654c36ba6103c11f5737df3dabd4cbd296c4161bd.deadbeef"
+  --namespaces "mydb=some_test_database"
 ```
 
-The `namespaces` argument can also be set in the environment variable `MVSQLITE_FUSE_NAMESPACES`. It contains a comma-separated list of mappings from the virtual file name to the database namespace key (see [Security](https://github.com/losfair/mvsqlite/wiki/Security) for why the key looks like that).
+The `namespaces` argument can also be set in the environment variable `MVSQLITE_FUSE_NAMESPACES`. It contains a comma-separated list of mappings from the virtual file name to the database namespace key.
 
 Then, open the database with your favorite tools. There is no longer a dynamic-linking requirement.
 

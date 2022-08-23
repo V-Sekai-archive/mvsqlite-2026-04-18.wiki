@@ -22,3 +22,15 @@ This page documents the compatibility status of mvSQLite with various commonly-u
 *2: Must not enable the `bundled` feature
 
 *3: Need to set the `libsqlite3` build tag
+
+## Apps
+
+| Library | App | mvSQLite (Preload) | mvSQLite (FUSE) |
+| --- | --- | --- | --- |
+| better-sqlite3 | [Trilium](https://github.com/zadam/trilium) | ⚠️ (*1, *2) | ⚠️ (*2) |
+| Prisma | [Cusdis](https://github.com/djyde/cusdis) | ❌ | ✅ |
+| go-sqlite3 | [Focalboard](https://github.com/mattermost/focalboard) | ⚠️ (*1) | ✅ |
+
+*1: Need patch to support dynamically linking libsqlite3
+
+*2: Need patch to remove `pragma journal_mode = wal`

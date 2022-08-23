@@ -2,7 +2,7 @@
 
 This is the "classical" mode and has the highest performance. But it requires the application to dynamically link SQLite.
 
-```
+```bash
 export RUST_LOG=info MVSQLITE_DATA_PLANE="http://localhost:7000"
 LD_PRELOAD=./libmvsqlite_preload.so my_sqlite_app
 ```
@@ -15,7 +15,7 @@ FUSE support was added in v0.1.14. This is a Linux-only integration mode inspire
 
 To use the FUSE mode, grab the `mvsqlite-fuse` binary from [Releases](https://github.com/losfair/mvsqlite/releases) (or build it yourself). Then run the FUSE service:
 
-```
+```bash
 mkdir ./my_databases
 RUST_LOG=info ./mvsqlite-fuse --data-plane http://localhost:7000 \
   --mountpoint ./my_databases \

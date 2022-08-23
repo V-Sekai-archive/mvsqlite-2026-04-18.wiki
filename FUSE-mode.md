@@ -1,3 +1,5 @@
+**This is an experimental feature.**
+
 FUSE support was added in v0.1.14. This is an integration method inspired by [LiteFS](https://github.com/superfly/litefs): the user mounts a virtual filesystem instead of injecting code into the application.
 
 To use the FUSE mode, grab the `mvsqlite-fuse` binary from [Releases](https://github.com/losfair/mvsqlite/releases) (or build it yourself). Then run the FUSE service:

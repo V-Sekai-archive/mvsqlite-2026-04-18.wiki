@@ -27,9 +27,10 @@ This page documents the compatibility status of mvSQLite with various commonly-u
 
 | Library | App | mvSQLite (Preload) | mvSQLite (FUSE) |
 | --- | --- | --- | --- |
-| better-sqlite3 | [Trilium](https://github.com/zadam/trilium) | ⚠️ (*1, *2) | ⚠️ (*2) |
+| node-sqlite3 | [Ghost](https://github.com/TryGhost/Ghost) | ❌ | ✅ |
 | Prisma | [Cusdis](https://github.com/djyde/cusdis) | ❌ | ✅ |
 | go-sqlite3 | [Focalboard](https://github.com/mattermost/focalboard) | ⚠️ (*1) | ✅ |
+| better-sqlite3 | [Trilium](https://github.com/zadam/trilium) | ⚠️ (*1, *2) | ⚠️ (*2) |
 
 *1: Need patch to support dynamically linking libsqlite3
 

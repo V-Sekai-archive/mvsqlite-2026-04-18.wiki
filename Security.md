@@ -12,13 +12,13 @@ When opened from SQLite, the database name `some-name:some-hash.preimage-of-the-
 For example, the namespace:
 
 ```
-wpbl:53147f3ce49ed4f60dfa5b9654c36ba6103c11f5737df3dabd4cbd296c4161bd
+mydb:53147f3ce49ed4f60dfa5b9654c36ba6103c11f5737df3dabd4cbd296c4161bd
 ```
 
 should be connected using the database name:
 
 ```
-wpbl:53147f3ce49ed4f60dfa5b9654c36ba6103c11f5737df3dabd4cbd296c4161bd.deadbeef
+mydb:53147f3ce49ed4f60dfa5b9654c36ba6103c11f5737df3dabd4cbd296c4161bd.deadbeef
 ```
 
 Because the hex string `deadbeef` hashes to `53147f3ce49ed4f60dfa5b9654c36ba6103c11f5737df3dabd4cbd296c4161bd`.

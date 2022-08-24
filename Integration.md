@@ -10,7 +10,7 @@ LD_PRELOAD=./libmvsqlite_preload.so my_sqlite_app
 
 ## FUSE mode
 
-**This is an experimental feature.**
+**This is an experimental feature. Data corruption is possible. DO NOT USE in production.**
 
 FUSE support was added in v0.1.14. This is a Linux-only integration mode inspired by [LiteFS](https://github.com/superfly/litefs): the user mounts a virtual filesystem instead of injecting code into the application.
 

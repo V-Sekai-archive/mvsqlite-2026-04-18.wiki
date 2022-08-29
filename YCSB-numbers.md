@@ -7,7 +7,7 @@ Note that ycsb is kind of like a "worst case" benchmark under mvSQLite's design:
 
 ## Benchmark setup
 
-- FoundationDB: 3 x i4i.large, double replication, ssd-2 storage engine, 2 processes per machine
+- FoundationDB: 3 x i4i.large, instance store, double replication, ssd-2 storage engine, 2 processes per machine
 - mvstore: 1 x c5.2xlarge, 3 processes
 - go-ycsb: 1 x c6i.2xlarge
 

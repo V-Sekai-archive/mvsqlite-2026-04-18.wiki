@@ -1,4 +1,4 @@
-Performance numbers when running [go-ycsb](https://github.com/pingcap/go-ycsb).
+Performance numbers when running [go-ycsb](https://github.com/pingcap/go-ycsb). Tested with v0.1.16.
 
 Note that ycsb is kind of like a "worst case" benchmark under mvSQLite's design:
 

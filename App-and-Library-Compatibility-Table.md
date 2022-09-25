@@ -16,6 +16,7 @@ This page documents the compatibility status of mvSQLite with various commonly-u
 | Rust | [rusqlite](https://github.com/rusqlite/rusqlite) | ✅ (*2) | ✅ |
 | Go | [go-sqlite3](https://github.com/mattn/go-sqlite3) | ✅ (*3) | ✅ |
 | LuaJIT | [luajit-sqlite](https://github.com/Playermet/luajit-sqlite) | ❌ (*1) | ✅ |
+| Python3 | [sqlite3](https://docs.python.org/3/library/sqlite3.html) | ✅ | ✅ |
 
 *1: Need patch to support dynamically linking libsqlite3
 

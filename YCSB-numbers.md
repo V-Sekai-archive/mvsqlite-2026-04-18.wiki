@@ -1,4 +1,4 @@
-Performance numbers when running [go-ycsb](https://github.com/pingcap/go-ycsb). Tested with mvSQLite v0.1.18-1.
+Performance numbers when running [go-ycsb](https://github.com/pingcap/go-ycsb). Tested with mvSQLite v0.1.18-9.
 
 ## Benchmark setup
 
@@ -28,12 +28,12 @@ Database page size is configured to 16 KiB.
 
 ```
 # workloada, 64 threads
-READ   - Takes(s): 200.0, Count: 306385, OPS: 1532.1, Avg(us): 10031, Min(us): 1186, Max(us): 80383, 99th(us): 38303, 99.9th(us): 57407, 99.99th(us): 72703
-UPDATE - Takes(s): 200.0, Count: 306108, OPS: 1530.8, Avg(us): 31441, Min(us): 1354, Max(us): 137983, 99th(us): 92607, 99.9th(us): 113663, 99.99th(us): 134399
+READ   - Takes(s): 200.0, Count: 391080, OPS: 1955.5, Avg(us): 9524, Min(us): 1098, Max(us): 67839, 99th(us): 40191, 99.9th(us): 60223, 99.99th(us): 65727
+UPDATE - Takes(s): 200.0, Count: 390119, OPS: 1950.8, Avg(us): 23190, Min(us): 1081, Max(us): 108799, 99th(us): 76671, 99.9th(us): 89791, 99.99th(us): 102527
 
 # workloadb, 64 threads
-READ   - Takes(s): 200.0, Count: 1683476, OPS: 8418.0, Avg(us): 6572, Min(us): 1160, Max(us): 51551, 99th(us): 14023, 99.9th(us): 42911, 99.99th(us): 50495
-UPDATE - Takes(s): 200.0, Count: 88714, OPS: 443.7, Avg(us): 19218, Min(us): 1548, Max(us): 90495, 99th(us): 35551, 99.9th(us): 66687, 99.99th(us): 75775
+READ   - Takes(s): 200.0, Count: 1643469, OPS: 8217.7, Avg(us): 6925, Min(us): 875, Max(us): 26959, 99th(us): 14271, 99.9th(us): 19967, 99.99th(us): 23887
+UPDATE - Takes(s): 200.0, Count: 86448, OPS: 432.3, Avg(us): 16067, Min(us): 1127, Max(us): 62879, 99th(us): 31311, 99.9th(us): 41279, 99.99th(us): 57503
 
 # workloadc, 64 threads
 READ   - Takes(s): 200.0, Count: 2248368, OPS: 11242.6, Avg(us): 5680, Min(us): 1005, Max(us): 14839, 99th(us): 10039, 99.9th(us): 12495, 99.99th(us): 14263

@@ -6,3 +6,4 @@ You might want to read a series of introduction blog posts first:
 
 - [Turning SQLite into a distributed database](https://univalence.me/posts/mvsqlite)
 - [Storage and transaction in mvSQLite](https://univalence.me/posts/mvsqlite-2)
+- [A distributed SQLite benchmark: How mvSQLite scales](https://univalence.me/posts/mvsqlite-bench-20220930)

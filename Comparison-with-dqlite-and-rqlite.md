@@ -1,8 +1,6 @@
-[dqlite](https://github.com/canonical/dqlite) and [rqlite](https://github.com/rqlite/rqlite) are two other "multi-machine" databases built on SQLite. Some of the key differences between mvsqlite and those two systems:
+[dqlite](https://github.com/canonical/dqlite) and [rqlite](https://github.com/rqlite/rqlite) are two other distributed databases built on SQLite. Some of the key differences between mvsqlite and those two systems:
 
-- **(*)**: mvsqlite is a **distributed** database, while dqlite and rqlite are **replicated** databases.
-  - A *replicated* database replicates a full copy of your data to each machine in the cluster.
-  - A *distributed* database shards and replicates your data, ensuring the existence of at least N copies without storing one full copy on each machine.
+- **(*)**: mvsqlite handles both *replication* and *sharding*, while dqlite and rqlite only handle replication.
 - **(+)**: mvsqlite is a drop-in replacement. To run existing applications with mvsqlite, setting `LD_PRELOAD` is enough.
 - **(+)**: mvsqlite is more scalable than the alternatives. dqlite/rqlite use a single consensus group and scales to a few machines, while mvsqlite is based on FoundationDB which [is linearly scalable to hundreds of cores](https://apple.github.io/foundationdb/performance.html).
 - **(+)**: mvsqlite has advanced multi-version features like point-in-time snapshot reads.

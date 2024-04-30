@@ -1,5 +1,3 @@
-### mvSQLite Quick Reference
-
 **Data Plane & Admin API for mvSQLite v0.2**
 
 **Environment Variables:**

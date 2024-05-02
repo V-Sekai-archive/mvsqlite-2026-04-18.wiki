@@ -1,4 +1,4 @@
-**Data Plane & Admin API for mvSQLite v0.3**
+**Data Plane & Admin API**
 
 **Environment Variables:**
 - Global data plane (required):
